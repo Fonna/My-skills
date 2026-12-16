@@ -13,3 +13,6 @@ __pycache__/
 # Chrome 阅读清单个人导出结果（自定义文件名请输出到仓库外）
 chrome_reading_list.md
 chrome_reading_list.json
+
+# 误入的非技能项目，已移至仓库外
+logistics-portfolio/

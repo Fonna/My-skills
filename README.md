@@ -54,15 +54,17 @@ description: "一句话说明触发场景与用途，并列出触发词。例如
 | --- | --- | --- |
 | [chrome-reading-list](chrome-reading-list/README.md) | Chrome 阅读清单导出 | 读取本机 Chrome 的 Reading List / 稍后阅读，导出 Markdown 和可选 JSON，统计已读 / 未读；支持指定 Profile 与 User Data 路径 |
 | `dictation-pdf-generator` | 中译英默写本 PDF 生成 | 把单词书 / 词汇表图片转成可打印的一行两列 A4 默写本 PDF |
-| `wechat-article-pdf` | 公众号图片文章转 PDF | 抓取微信公众号图片型文章（mp.weixin.qq.com），下载原图、区分题目/答案，分别拼成两个 A4 打印 PDF 并归档原图 |
+| `exam-paper-pdf` | 试卷整理与 PDF 制作 | 抓取公众号图片型试卷文章（mp.weixin.qq.com）或本地图片目录，下载 /0 高清原图、按需倾斜校正、区分试题/答案分别出两个 PDF（或拼单文档）；文件名优先用卷内正式名称；默认无损封装，可选 A4 打印版。已整合原 `wechat-article-pdf` 能力 |
 | `gf-futures-settlement` | 广发期货结算单解析 | 解析 Outlook 广发期货每日结算邮件（GBK 附件）：实际盈亏 / 当日盯市 / 浮盈浮亏三分口径 + 权益勾稽自检，输出结构化 JSON 与累积 CSV（settlement_summary / trades）供账户趋势分析；配套 Outlook 收件箱自动归档规则 |
 | `investment-review-pipeline` | 期货复盘与选品流水线 | 5 品种（FG/SA/PTA/MA/JD）信号 + 龙虎榜数据完整性检查与自动补全、全品种波动友好度排名、技术面与龙虎榜 HTML 看板；复盘前必跑 |
 | [tencent-cloud-server-ops](tencent-cloud-server-ops/SKILL.md) | 腾讯云连接与运维 | 合并原两套腾讯云技能，统一 SSH 密钥登录、上传下载与 SHA256 核验，以及 GenericAgent / 飞书前端 / 定时任务 / mihomo 代理排障；OpenClaw 已下线，其资料仅用于历史分析 |
 | `agnes-image` | Agnes AI 图片生成 | 通过 Agnes AI 网关（`apihub.agnes-ai.com/v1`，OpenAI 兼容）调用 `agnes-image-2.5-flash` 生图：文生图 / 图生图 / 多图合成，产物自动下载到本地；当前限免 `$0/张`。需环境变量 `AGNES_API_KEY`（勿与 `ARK_API_KEY` 混用，Key 禁止贴进对话） |
+| [motion-sticker-pack](motion-sticker-pack/references/agnes-local.md) | 动态表情包制作 | 上游 kobingogo/motion-sticker-pack v0.3.1；本地接入 Agnes 生图，兼容 `agne_api_key`，默认关键姿势＋本地补间，生成独立 PNG/GIF/WebP 与 ZIP；先确认静图再制作动画 |
 | `medium-fetch` | Medium 文章抓取 | 绕过 Cloudflare 抓取 Medium 系文章正文（medium.com / towardsai.net 等）：按 freedium 镜像回退链取回纯文本 / Markdown / HTML，含标题与失败原因诊断；附可选的零依赖 MCP server 变体 |
 | [ima-mcp](ima-mcp/README.md) | ima 官方 MCP 接入 Codex | Windows 安装、授权、诊断与 stdio 适配；首次或续期通过 WorkBuddy 取得授权并以 DPAPI 加密缓存，日常使用可关闭 WorkBuddy；支持知识库检索、读取及按需入库 |
 | [ima-duo-mcp](ima-duo-mcp/README.md) | ima-duo 的 Codex 移动扩展 | 基于 zeriehan/ima-duo 接口契约改写为独立 MCP；查库、列资料和同库移动，Windows 加密授权，无需 Obsidian 或 WorkBuddy；附来源与改动说明、[双 MCP 能力图谱](ima-duo-mcp/CAPABILITIES.md) |
 | [yuanbao-search](yuanbao-search/SKILL.md) | 元宝搜索 | 腾讯云 SearchPro 通用网页检索，支持站点与时效筛选；TC3 签名、环境变量凭证、来源留存与离线测试 |
+| [ontology-modeling](ontology-modeling/README.md) | 本体建模助手 | 按 YQN 订单本体建模规范评审、实施和校验类、关系、粒度、跨层语义与绑定变更；含本地检查、语义冲突核验脚本与规范快照 |
 
 > 新增技能后，请在此表格补一行。
 

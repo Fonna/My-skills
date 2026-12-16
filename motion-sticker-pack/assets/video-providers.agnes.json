@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "routing": {
+    "policy": "local-first",
+    "max_attempts": 1,
+    "fallback": "keypose-local"
+  },
+  "providers": []
+}
