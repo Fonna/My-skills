@@ -1,0 +1,33 @@
+{
+  "project": "<项目名>",
+  "blender_version": "<probe_env 实测，例如 Blender 4.5.0>",
+  "frame_start": 1,
+  "frame_end": 240,
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "engine": "CYCLES",
+  "adaptive_sampling": [24, 64],
+  "noise_threshold": 0.01,
+  "max_bounces": 8,
+  "view_transform": "AgX",
+  "exr_depth": "16bit half",
+  "seed": 0,
+  "color_management_locked": true,
+  "dependencies_packed": true,
+  "physics_baked": true,
+  "output_pattern": "renders/shot01/frame_####.exr",
+  "shots": [
+    {
+      "name": "shot01",
+      "frame_start": 1,
+      "frame_end": 240,
+      "resolution": [1920, 1080]
+    }
+  ],
+  "render_farm": {
+    "provider": "<本地 / JANCTION / Renderbus>",
+    "idempotency_key": "<UUID，防重复付费>",
+    "estimated_cost": "<费用预估返回值>",
+    "user_approved": false
+  }
+}

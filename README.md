@@ -65,6 +65,7 @@ description: "一句话说明触发场景与用途，并列出触发词。例如
 | [ima-duo-mcp](ima-duo-mcp/README.md) | ima-duo 的 Codex 移动扩展 | 基于 zeriehan/ima-duo 接口契约改写为独立 MCP；查库、列资料和同库移动，Windows 加密授权，无需 Obsidian 或 WorkBuddy；附来源与改动说明、[双 MCP 能力图谱](ima-duo-mcp/CAPABILITIES.md) |
 | [yuanbao-search](yuanbao-search/SKILL.md) | 元宝搜索 | 腾讯云 SearchPro 通用网页检索，支持站点与时效筛选；TC3 签名、环境变量凭证、来源留存与离线测试 |
 | [ontology-modeling](ontology-modeling/README.md) | 本体建模助手 | 按 YQN 订单本体建模规范评审、实施和校验类、关系、粒度、跨层语义与绑定变更；含本地检查、语义冲突核验脚本与规范快照 |
+| `ai-blender-modeling` | AI 辅助 Blender 建模（新手全流程） | 面向零基础用户：需求澄清 → 设备探测与预算 → 方案 / AGENTS.md 基建 → 考据与共享资产库 → 自主建模 + 四视图/局部裁切自审 → 渐进渲染与费用闸门 → 缺帧/跨镜头去重/一致性检查与交付；含 5 个已实测脚本 |
 
 > 新增技能后，请在此表格补一行。
 

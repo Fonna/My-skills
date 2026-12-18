@@ -1,0 +1,46 @@
+# {{PROJECT_NAME}} — AI 建模执行规则
+
+本文件由 `ai-blender-modeling` 技能根据环境探测结果生成。所有在本项目工作的 Agent 必须遵守；与临时对话指令冲突时以本文件为准。
+
+## 环境与预算（来自 reports/env.json）
+
+- Blender 版本：{{BLENDER_VERSION}}
+- 物理内存：{{RAM_TOTAL_GB}} GB；可用预算：{{USABLE_RAM_GB}} GB
+- 显卡：{{GPU_INFO}}
+- 项目盘空闲：{{DISK_FREE_GB}} GB
+- 轻量任务最大并发：{{LIGHT_CONCURRENCY}}；重型任务最大并发：{{HEAVY_CONCURRENCY}}
+- 是否允许 4K：{{ALLOW_4K}}
+
+## 硬性规则
+
+1. 先测后建：任何建模前必须完成 `reports/env.json` 与 `reports/smoke.json`；不通过就停下报错。
+2. 关键字段不猜：需求字段缺失时一次性问用户；用户说「你定」才用默认值，并写进 `project_brief.md`。
+3. 共享数据强制：重复对象用实例 / 共享网格 / 共享材质；每批资产跑一次 `blender_audit.py`，有 ERROR 不得进入下一批。
+4. 禁止盲目降画质或删资产；任何优化必须附「优化前 / 优化后」对比图与结论。
+5. 渲染必须分级：Workbench → EEVEE → 低采样 Cycles → 1080P 试片 → 4K；BUG 在试片阶段修完。
+6. 多机/多帧一致性：统一 Blender 版本、引擎、采样、色彩管理、随机种子；依赖打包、物理烘焙、逐帧独立输出。
+7. 付费渲染前必须展示帧数、预估时长与费用并取得用户明确同意；使用幂等键防止重复扣费。
+8. 删除或覆盖用户已有文件前必须列出清单、备份并取得确认；中间产物按保留策略清理。
+9. 所有结论落盘到 `reports/` 与 `logs/`，对话里的口头结论不算证据；状态用 PASS / REVISE / BLOCKED / NOT_OBSERVED。
+
+## 目录约定
+
+```
+assets/      共享网格、材质、贴图、library.blend
+scenes/      镜头独立 .blend
+renders/     试片与最终图/序列
+reports/     env/smoke/审计/帧检查/最终报告
+logs/        build.log、feedback.md、渲染日志
+research/    考据证据链
+```
+
+## 每阶段必做检查
+
+- 阶段 1：`probe_env.py` + 三种引擎 64–128px 试渲
+- 阶段 3：每批 `blender_audit.py --mode scene` + 四视图黏土 QC + 局部 1:1 裁切
+- 阶段 4：`render_queue.py --dry-run` + manifest 一致性
+- 阶段 5：`frame_audit.py` + `asset_report.py` + `reports/final.md`
+
+## 停止条件
+
+仅在以下情况停下找用户：① 关键信息缺失 ② 付费渲染提交前 ③ 删除/覆盖用户文件前 ④ 同一问题连续 3 轮 REVISE 仍不通过。其余情况自主推进。
