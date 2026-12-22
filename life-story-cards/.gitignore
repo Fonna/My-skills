@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# 竖版视频成片体积较大（约 18MB），默认不入库；需要时用 scripts/video/record.py 重新生成，
+# 或作为客户交付包 / GitHub Release 附件分发。封面、卡点表、README 仍然入库。
+examples/*/output/video/*.mp4

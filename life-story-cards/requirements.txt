@@ -1,0 +1,4 @@
+playwright>=1.40
+# 有系统 Chrome 可直接使用；否则执行：python -m playwright install chromium
+Pillow>=10.0
+# 可选：把 AI 生图结果缩放/压缩成 1800px JPEG（scripts/generate_art.py 用）
